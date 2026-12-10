@@ -2,10 +2,13 @@
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
-        <TargetFramework>net6.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <RollForward>Major</RollForward>
         <PackAsTool>true</PackAsTool>
         <ToolCommandName>commit-linter</ToolCommandName>
+        <ToolPackageRuntimeIdentifiers>linux-x64;linux-arm64;osx-x64;osx-arm64;win-x64;win-arm64;any</ToolPackageRuntimeIdentifiers>
+        <PublishAot>true</PublishAot>
+        <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
         <ChangelogFile>$(MSBuildThisFileDirectory)../CHANGELOG.md</ChangelogFile>
     </PropertyGroup>
     <ItemGroup>
@@ -14,6 +17,7 @@
         </AssemblyAttribute>
     </ItemGroup>
     <ItemGroup>
+        <Compile Include="Log.fs" />
         <Compile Include="ConfigLoader.fs" />
         <Compile Include="Commands/Lint.fs" />
         <Compile Include="Main.fs" />
@@ -24,13 +28,13 @@
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
+        <PackageReference Include="EasyBuild.Cli" />
         <PackageReference Include="EasyBuild.CommitParser" />
         <PackageReference Include="EasyBuild.PackageReleaseNotes.Tasks">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
           <PrivateAssets>all</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="Spectre.Console.Cli" />
-        <PackageReference Include="Thoth.Json.Newtonsoft" />
+        <PackageReference Include="Thoth.Json.System.Text.Json" />
     </ItemGroup>
 
 </Project>
