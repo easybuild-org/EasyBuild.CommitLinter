@@ -1,5 +1,5 @@
 ---
-last_commit_released: 2d8589520fcff3892dcf2df50b416efd1b19c05f
+last_commit_released: 4cbceb0fea465969e7fe7e339d78011e41ef3615
 name: EasyBuild.CommitLinter
 ---
 
@@ -10,6 +10,14 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 This changelog is generated using [EasyBuild.ShipIt](https://github.com/easybuild-org/EasyBuild.ShipIt).
+
+## 3.0.0 - 2026-12-10
+
+### 🏗️ Breaking changes
+
+* Make CommitLinter Native AOT ready (#5) ([90b5293](https://github.com/easybuild-org/EasyBuild.CommitLinter/commit/90b5293bc23e785c664137bb22cf35a457c13025))
+
+<strong><small>[View changes on Github](https://github.com/easybuild-org/EasyBuild.CommitLinter/compare/2d8589520fcff3892dcf2df50b416efd1b19c05f..4cbceb0fea465969e7fe7e339d78011e41ef3615)</small></strong>
 
 ## 2.0.0 - 2024-12-02
 
