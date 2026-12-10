@@ -1,0 +1,58 @@
+name: test
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            build: ./build.sh
+          - os: windows-latest
+            build: .\build.bat
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Build and test
+        run: ${{ matrix.build }} test
+
+  aot:
+    name: Native AOT (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+          - windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Compile with Native AOT
+        run: dotnet publish src -c Release --use-current-runtime -o aot
+      - name: Run the native binary
+        run: |
+          ./aot/EasyBuild.CommitLinter --version
+          ./aot/EasyBuild.CommitLinter tests/fixtures/commitWithTagsAndBody.txt
+          ./aot/EasyBuild.CommitLinter --config tests/fixtures/custom-config.json tests/fixtures/custom-type.txt
+          ! ./aot/EasyBuild.CommitLinter tests/fixtures/invalidCommitMissingEmptyLineAfterShortCommit.txt
