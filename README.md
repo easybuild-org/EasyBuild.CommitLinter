@@ -20,21 +20,23 @@ dotnet commit-linter --help
 ```
 
 ```text
-DESCRIPTION:
 Lint your commit message based on EasyBuild.CommitLinter conventions
 
 Learn more at https://github.com/easybuild-org/EasyBuild.CommitLinter
 
-USAGE:
-    commit-linter <commit-file> [OPTIONS]
+Usage: commit-linter [OPTIONS] <COMMIT-FILE>
+       commit-linter [OPTIONS] <COMMAND>
 
-ARGUMENTS:
-    <commit-file>    Path to the commit message file
+Commands:
+  completion  Print the shell completion script
 
-OPTIONS:
-    -h, --help       Prints help information
-    -v, --version    Prints version information
-    -c, --config     Path to the configuration file
+Arguments:
+  <COMMIT-FILE>  Path to the commit message file
+
+Options:
+  -c, --config <FILE>  Path to the configuration file
+  -h, --help           Show help
+      --version        Show the version
 ```
 
 ### Husky Integration
@@ -49,6 +51,40 @@ dotnet husky install
 # Register hooks
 dotnet husky add commit-msg -c 'dotnet commit-linter "$1"'
 # $1 is provided by Husky and contains the path to the commit message file
+```
+
+### Shell completion
+
+CommitLinter completes its options, commands and file paths in bash, zsh, fish and PowerShell.
+
+Completion needs a `commit-linter` command on your PATH. You get one with either of these:
+
+- **Global tool:** run `dotnet tool install -g EasyBuild.CommitLinter`.
+- **[mise](https://mise.jdx.dev):** add CommitLinter to the project's `mise.toml`. This template reads the version from `.config/dotnet-tools.json`, so both stay in sync:
+
+    ```toml
+    [tools]
+    "dotnet:EasyBuild.CommitLinter" = "{{ read_json(path='.config/dotnet-tools.json')['tools']['easybuild.commitlinter']['version'] }}"
+    ```
+
+    mise loads a `mise.toml` that uses a template only after you run `mise trust` in the project.
+
+Save the completion script where your shell loads it:
+
+| Shell | Command |
+| --- | --- |
+| bash | `commit-linter completion bash > ~/.local/share/bash-completion/completions/commit-linter` |
+| zsh | `mkdir -p ~/.zfunc && commit-linter completion zsh > ~/.zfunc/_commit-linter` |
+| fish | `commit-linter completion fish > ~/.config/fish/completions/commit-linter.fish` |
+| PowerShell | `commit-linter completion pwsh >> $PROFILE` |
+
+bash needs the [bash-completion](https://github.com/scop/bash-completion) package.
+
+zsh needs these lines in `~/.zshrc`. If it already calls `compinit`, add only the first one, above that call:
+
+```sh
+fpath+=~/.zfunc
+autoload -Uz compinit && compinit
 ```
 
 ## Commit Format
