@@ -2,7 +2,7 @@ module CommitLinter.ConfigLoader
 
 open EasyBuild.CommitParser.Types
 open System.IO
-open Thoth.Json.Newtonsoft
+open Thoth.Json.System.Text.Json
 
 let tryLoadConfig (configPath: string option) : Result<CommitParserConfig, string> =
     match configPath with
